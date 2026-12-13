@@ -1,1 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+/* BGV client palette: same tokens as the admin console, plus the navy sidebar. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #172b4d;
+  --color-ink: #0b1d3a;
+  --color-ink-2: #12274a;
+  --color-ink-line: #22375c;
+  --color-body: #253858;
+  --color-muted: #5e6c84;
+  --color-subtle: #8ea0bf;
+  --color-canvas: #f4f6fb;
+  --color-line: #e4e8f0;
+  --color-line-soft: #edf0f5;
+  --color-field: #d5dbe5;
+  --color-primary: #0065ff;
+  --color-primary-hover: #0052cc;
+  --color-primary-soft: #e9f2ff;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas font-sans text-navy antialiased;
+  }
+  a {
+    @apply text-primary-hover;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#4c9aff];
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(9,30,66,0.06)];
+  }
+  .btn {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-field bg-white px-4 text-sm font-semibold whitespace-nowrap text-navy transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-primary bg-primary text-white shadow-[0_4px_12px_rgba(0,101,255,0.3)] hover:border-primary-hover hover:bg-primary-hover;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[13px];
+  }
+  .chip {
+    @apply inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold whitespace-nowrap before:size-1.5 before:rounded-full before:bg-current before:content-[''];
+  }
+  .tile {
+    @apply flex shrink-0 items-center justify-center rounded-xl;
+  }
+  .field {
+    @apply h-10 w-full rounded-[10px] border border-field bg-white px-3 text-sm text-navy placeholder:text-muted/70 focus:border-primary focus:outline-none;
+  }
+  .label {
+    @apply flex flex-col gap-1.5 text-[13px] font-semibold;
+  }
+  .page-title {
+    @apply text-[22px] font-bold tracking-tight sm:text-[28px];
+  }
+  .th {
+    @apply bg-[#f8fafd] px-3 py-2.5 text-left text-[11px] font-bold tracking-[0.06em] text-muted uppercase first:ps-5 last:pe-5;
+  }
+  .td {
+    @apply border-t border-line-soft px-3 py-3 align-middle first:ps-5 last:pe-5;
+  }
+}
