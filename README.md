@@ -26,15 +26,21 @@ For a complete list of available schematics (such as `components`, `directives`,
 ng generate --help
 ```
 
-## Building
+## Environments
 
-To build the project run:
+Each environment has its own config file in `src/environments/`. The build swaps `environment.ts` for the matching file via `fileReplacements` in `angular.json`.
 
-```bash
-ng build
-```
+| Mode  | Config file              | Serve                | Build                 | Output                  |
+| ----- | ------------------------ | -------------------- | --------------------- | ----------------------- |
+| local | `environment.ts`         | `npm start`          | `npm run build:local` | `dist/invite_form/local` |
+| stg   | `environment.stg.ts`     | `npm run start:stg`  | `npm run build:stg`   | `dist/invite_form/stg`   |
+| prod  | `environment.prod.ts`    | `npm run start:prod` | `npm run build:prod`  | `dist/invite_form/prod`  |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+`npm run build:all` builds all three one after another. `npm run build` (plain `ng build`) is the prod build. `npm run watch` rebuilds local on every change.
+
+Read the config in code with `inject(APP_ENV)` (from `src/environments/app-env.token.ts`), or import `environment` from `src/environments/environment`. To add a setting, add it to `AppEnvironment` in `environment.model.ts`; TypeScript then flags every environment file that is missing it.
+
+Do not put secrets in these files: they are bundled into the browser JavaScript.
 
 ## Running unit tests
 

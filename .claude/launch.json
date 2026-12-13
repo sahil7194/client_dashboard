@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "invite-form", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 4200 },
+    { "name": "invite-form-prod", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start:prod", "--", "--port", "4300"], "port": 4300 }
+  ]
+}
